@@ -1,0 +1,10 @@
+{
+  "appId": "com.aiphotostudio.app",
+  "appName": "AI Photo Studio",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {}
+}

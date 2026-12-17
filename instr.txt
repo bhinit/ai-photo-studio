@@ -1,0 +1,32 @@
+Use these commands (Windows PowerShell), one at a time:
+
+1) cd "C:\Users\91700\Documents\Default Project\server"
+npm run dev
+2)cd "C:\Users\91700\Documents\Default Project\client"
+npm run dev
+
+# 1) Server deps (if needed)
+cd "C:\Users\91700\Documents\Default Project\server"
+npm install
+
+# 2) Client deps (if needed)
+cd "C:\Users\91700\Documents\Default Project\client"
+npm install
+Run the app (2 terminals):
+
+# Terminal 1 - API server
+cd "C:\Users\91700\Documents\Default Project\server"
+copy .env.example .env   # first time only, then add your Cloudflare credentials
+npm run dev
+# Terminal 2 - Frontend
+cd "C:\Users\91700\Documents\Default Project\client"
+npm run dev
+Then open the Vite URL (usually http://localhost:5173).
+
+If it still fails, paste the exact error message. Common fixes:
+
+PowerShell && error: run commands separately (as above), or use ;.
+sharp install/build error: ensure you have a supported Node version (Node 20+ recommended; you have v22.14.0) and retry npm install in server. If it’s a network error, check your proxy/npm registry.
+Permission/lock error: close other terminals using the folder, delete the relevant node_modules folder, then run npm install again.
+Port in use: change PORT in server/.env (and the proxy target in client/vite.config.ts if you change it).
+Also note: real AI editing needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in server/.env (see server/.env.example). Without them the app runs, but edit requests will return a clear “AI service not configured” error (no fake/filter edits).

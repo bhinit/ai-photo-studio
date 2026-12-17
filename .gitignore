@@ -1,0 +1,34 @@
+﻿# Dependencies
+node_modules/
+
+# Env/secrets
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+API.txt
+server/env api.txt
+server/*.txt
+
+# Build output
+dist/
+dist-ssr/
+client/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.temp

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ai-photo-studio-backend
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node src/index.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_MODEL
+        value: "@cf/black-forest-labs/flux-2-klein-4b"
+      - key: MAX_UPLOAD_BYTES
+        value: "10485760"
